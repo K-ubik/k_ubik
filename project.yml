@@ -2,7 +2,7 @@ name: k_ubikMusic
 options:
   bundleIdPrefix: com.kubik
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "17.0"
 targets:
   k_ubikMusic:
     type: application

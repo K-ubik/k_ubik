@@ -57,17 +57,18 @@ final class PlayerViewModel: NSObject, ObservableObject {
     func importFolder(_ folder: URL) {
         importing = true
         message = "Importuję muzykę…"
-        Task.detached { [musicDirectory] in
+        let destinationDirectory = musicDirectory
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             let scoped = folder.startAccessingSecurityScopedResource()
             defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
             let exts: Set<String> = ["mp3", "m4a", "aac", "wav", "flac", "aiff"]
             var copied = 0
             if let enumerator = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil) {
                 for case let file as URL in enumerator where exts.contains(file.pathExtension.lowercased()) {
-                    var destination = musicDirectory.appendingPathComponent(file.lastPathComponent)
+                    var destination = destinationDirectory.appendingPathComponent(file.lastPathComponent)
                     var suffix = 2
                     while FileManager.default.fileExists(atPath: destination.path) {
-                        destination = musicDirectory.appendingPathComponent(
+                        destination = destinationDirectory.appendingPathComponent(
                             "\(file.deletingPathExtension().lastPathComponent) \(suffix).\(file.pathExtension)"
                         )
                         suffix += 1
@@ -78,7 +79,7 @@ final class PlayerViewModel: NSObject, ObservableObject {
                     } catch { }
                 }
             }
-            await MainActor.run { [weak self] in
+            DispatchQueue.main.async {
                 self?.importing = false
                 self?.message = "Zaimportowano \(copied) utworów"
                 self?.reload()
