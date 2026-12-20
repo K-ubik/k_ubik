@@ -1,0 +1,33 @@
+name: k_ubikMusic
+options:
+  bundleIdPrefix: com.kubik
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  k_ubikMusic:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/k_ubikMusic
+    info:
+      path: Sources/k_ubikMusic/Info.plist
+      properties:
+        CFBundleDisplayName: k_ubik Music
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIBackgroundModes:
+          - audio
+        UISupportsDocumentBrowser: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kubik.music
+        PRODUCT_NAME: k_ubikMusic
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
