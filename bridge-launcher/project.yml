@@ -1,0 +1,30 @@
+name: BridgeLauncher
+options:
+  bundleIdPrefix: com.kubik
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  BridgeLauncher:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/BridgeLauncher
+    info:
+      path: Sources/BridgeLauncher/Info.plist
+      properties:
+        CFBundleDisplayName: k_ubik Bridge
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kubik.bridge.launcher
+        PRODUCT_NAME: BridgeLauncher
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
